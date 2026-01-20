@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PR IPNU-IPPNU Blerong</title>
+
+  <link rel="stylesheet" href="assets/bootstrap-5.3.8/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+  <nav class="navbar navbar-light bg-white fixed-top">
+    <div class="container-fluid d-flex align-items-center">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <div class="brand-logos d-flex align-items-center gap-1">
+          <img src="assets/logo.jpeg" alt="Logo" onerror="this.style.display='none'">
+        </div>
+        <span class="brand-separator"></span>
+        <div class="brand-text">
+          <div class="brand-title">IPNU IPPNU</div>
+          <div class="brand-subtitle">Pimpinan Ranting Blerong</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler btn btn-light rounded-circle shadow-sm ms-auto"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasSidebar"
+        aria-controls="offcanvasSidebar"
+        aria-label="Toggle sidebar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- OFFCANVAS SIDEBAR -->
+  <div class="offcanvas offcanvas-start sidebar-dashboard" tabindex="-1" id="offcanvasSidebar">
+    <div class="offcanvas-header bg-white text-dark border-bottom">
+      <a class="navbar-brand brand-stack" href="#home">
+        <div class="brand-title">IPNU IPPNU</div>
+        <div class="brand-subtitle">Pimpinan Ranting Blerong</div>
+      </a>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body bg-white">
+      <ul class="nav flex-column" id="sideNav">
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center active" href="#home">
+            <i class="bi bi-house-door-fill me-2"></i> Beranda
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="#tentang">
+            <i class="bi bi-info-circle-fill me-2"></i> Tentang
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="#struktur">
+            <i class="bi bi-diagram-3-fill me-2"></i> Struktur
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="#kegiatan">
+            <i class="bi bi-images me-2"></i> Kegiatan
+          </a>
+        </li>
+        <li class="nav-item dropdown mt-2">
+          <a class="nav-link d-flex align-items-center" href="#gabung" data-bs-toggle="dropdown">
+            <i class="bi bi-person-plus-fill me-2"></i> Gabung
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="hero" id="home" data-reveal>
+    <div class="hero-inner">
+      <div class="kicker">Selamat Datang di Website</div>
+      <h1>
+        <span class="y">PR IPNU-IPPNU</span>
+        <span>BLERONG</span>
+      </h1>
+      <p>
+        Wadah pengembangan generasi muda Islam yang berfokus pada pendidikan,
+        keorganisasian, dan pengabdian masyarakat.
+      </p>
+
+      <div class="hero-cta">
+        <a class="btn-yellow" href="daftar.html">
+          Daftar Sekarang <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a class="btn-ghost" href="#kegiatan">
+          Lihat Kegiatan
+        </a>
+      </div>
+    </div>
+  </section>
+  <main class="container-custom">
+    <section class="section" id="tentang">
+      <h2 class="section-title" data-reveal>Tentang IPNU IPPNU</h2>
+      <p class="section-sub" data-reveal>
+        Organisasi pelajar Nahdlatul Ulama yang berfokus pada pengembangan generasi muda Islam
+        melalui pendidikan, keorganisasian, dan pengabdian masyarakat.
+      </p>
+      <div class="grid-about" id="aboutGrid"></div>
+    </section>
+
+    <section class="section" id="kegiatan">
+      <h2 class="section-title" data-reveal>Kegiatan</h2>
+      <p class="section-sub" data-reveal>Berbagai program menarik yang dirancang untuk mengembangkan potensi generasi muda Islam.</p>
+      <div class="grid-acts" id="activitiesGrid"></div>
+    </section>
+
+<section class="section" id="struktur">
+  <div class="periode-wrap" data-reveal>
+    <span class="periode-badge">
+      <i class="fa-solid fa-award"></i>
+        Kepengurusan Periode 2025–2027
+    </span>
+  </div>
+  <h2 class="section-title" data-reveal>Struktur Organisasi</h2>
+  <p class="section-sub" data-reveal>Pengurus IPNU & IPPNU Ranting Blerong yang berkomitmen untuk memajukan organisasi dan memberdayakan generasi muda.</p>
+  <div id="strukturCarousel"
+       class="carousel slide struktur-carousel"
+       data-bs-ride="carousel"
+       data-bs-touch="true"
+       data-bs-interval="3000"
+       data-reveal>
+
+    <div class="carousel-inner">
+      <!-- 1 KETUA IPNU -->
+      <div class="carousel-item active">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/ketua.png" alt="Ketua IPNU">
+            </div>
+            <h3>Ahmad Kharis Maulana</h3>
+            <div class="sc-role">Ketua IPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Koordinasi</span>
+              <span class="sc-pill">Program</span>
+              <span class="sc-pill">Kaderisasi</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2 WAKIL IPNU -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/zal.jpeg" alt="Wakil Ketua IPNU">
+            </div>
+            <h3>Rizal Nurul Qomar</h3>
+            <div class="sc-role">Wakil Ketua IPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Koordinasi</span>
+              <span class="sc-pill">Internal</span>
+              <span class="sc-pill">Kontrol</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3 SEKRETARIS IPNU -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/jep.jpeg" alt="Sekretaris IPNU">
+            </div>
+            <h3>M Jefri Maulanana</h3>
+            <div class="sc-role">Sekretaris IPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Administrasi</span>
+              <span class="sc-pill">Notulen</span>
+              <span class="sc-pill">Arsip</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 4 BENDAHARA IPNU -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/and.jpeg" alt="Bendahara IPNU">
+            </div>
+            <h3>Andreanu Agus Prabowo</h3>
+            <div class="sc-role">Bendahara IPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Keuangan</span>
+              <span class="sc-pill">Laporan</span>
+              <span class="sc-pill">Kas</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/tri.jpeg" alt="Komandan CBP">
+            </div>
+            <h3>Muhamad Tri Septiawan</h3>
+            <div class="sc-role">Komandan CBP</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Kedisiplinan</span>
+              <span class="sc-pill">Pengamanan</span>
+              <span class="sc-pill">Latihan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/putra.jpeg" alt="Kominfo">
+            </div>
+            <h3>Arya Putra Adinata</h3>
+            <div class="sc-role">Dept - Kominfo</div>
+            <div class="sc-tags">
+              <span class="sc-pill">Konten</span>
+              <span class="sc-pill">Dokumentasi</span>
+              <span class="sc-pill">Publikasi</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 5 DEPARTEMEN OLAHRAGA -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/naj.jpeg" alt="Departemen Olahraga">
+            </div>
+            <h3>Najib</h3>
+            <div class="sc-role">Dept - Olahraga</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Futsal</span>
+              <span class="sc-pill">Senam</span>
+              <span class="sc-pill">Event</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6 DEPARTEMEN ORGANISASI -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/yu.jpeg" alt="Departemen Organisasi">
+            </div>
+            <h3>Bayu</h3>
+            <div class="sc-role">Dept - Organisasi</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Makesta</span>
+              <span class="sc-pill">Lakmud</span>
+              <span class="sc-pill">Pembinaan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/alai.jpeg" alt="Ketua Kaderisasi">
+            </div>
+            <h3>Alaika Fadlurrohman</h3>
+            <div class="sc-role">Dept - Kaderisasi</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Makesta</span>
+              <span class="sc-pill">Lakmud</span>
+              <span class="sc-pill">Pembinaan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <!-- 7 DEPARTEMEN DAKWAH -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/rid.jpeg" alt="Departemen Dakwah">
+            </div>
+            <h3>Ahmad Ridwan</h3>
+            <div class="sc-role">Dept - Dakwah</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Keagamaan</span>
+              <span class="sc-pill">Maulid</span>
+              <span class="sc-pill">Kajian</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <!-- 8 KETUA IPPNU -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/linda.png" alt="Ketua IPPNU">
+            </div>
+            <h3>Linda Dwi Hermawati</h3>
+            <div class="sc-role">Ketua IPPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Pembinaan</span>
+              <span class="sc-pill">Leadership</span>
+              <span class="sc-pill">Program</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 9 WAKIL IPPNU -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/wid.jpeg" alt="Wakil Ketua IPPNU">
+            </div>
+            <h3>Widya Ningrum</h3>
+            <div class="sc-role">Wakil Ketua IPPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Koordinasi</span>
+              <span class="sc-pill">Internal</span>
+              <span class="sc-pill">Monitoring</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 10 SEKRETARIS IPPNU -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/yuk.jpeg" alt="Sekretaris IPPNU">
+            </div>
+            <h3>Dyah Ayu Lestari</h3>
+            <div class="sc-role">Sekretaris IPPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Administrasi</span>
+              <span class="sc-pill">Notulen</span>
+              <span class="sc-pill">Dokumen</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 11 BENDAHARA IPPNU -->
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/put.jpeg" alt="Bendahara IPPNU">
+            </div>
+            <h3>Putri Kinarsih</h3>
+            <div class="sc-role">Bendahara IPPNU</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Keuangan</span>
+              <span class="sc-pill">Kas</span>
+              <span class="sc-pill">Laporan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/aul.jpeg" alt="Komandan CBP">
+            </div>
+
+            <h3>Alfina Aulia Muslih</h3>
+            <div class="sc-role">Komandan KPP</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Kedisiplinan</span>
+              <span class="sc-pill">Pengamanan</span>
+              <span class="sc-pill">Latihan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/dewi.jpeg" alt="Departemen Olahraga">
+            </div>
+            <h3>Dewi</h3>
+            <div class="sc-role">Dept - Olahraga</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Futsal</span>
+              <span class="sc-pill">Senam</span>
+              <span class="sc-pill">Event</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/ka.jpeg" alt="Ketua Kaderisasi">
+            </div>
+            <h3>Ikha</h3>
+            <div class="sc-role">Dept - Kaderisasi</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Makesta</span>
+              <span class="sc-pill">Lakmud</span>
+              <span class="sc-pill">Pembinaan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/lus.jpeg" alt="Departemen Organisasi">
+            </div>
+            <h3>Lusi</h3>
+            <div class="sc-role">Dept - Organisasi</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Makesta</span>
+              <span class="sc-pill">Lakmud</span>
+              <span class="sc-pill">Pembinaan</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="sc-wrap">
+          <article class="sc-card">
+            <div class="sc-avatar">
+              <img src="assets/sal.jpeg" alt="Departemen Dakwah">
+            </div>
+            <h3>Salsa</h3>
+            <div class="sc-role">Dept - Dakwah</div>
+
+            <div class="sc-tags">
+              <span class="sc-pill">Keagamaan</span>
+              <span class="sc-pill">Maulid</span>
+              <span class="sc-pill">Kajian</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#strukturCarousel" data-bs-slide="prev" aria-label="Sebelumnya">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#strukturCarousel" data-bs-slide="next" aria-label="Berikutnya">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+
+  </div>
+</section>
+  </main>
+  <section class="join" id="gabung">
+    <div class="container-custom">
+      <div class="panel" data-reveal>
+        <h2>Bergabung Bersama Kami</h2>
+        <p>Jadilah bagian dari generasi muda Islam yang berkontribusi untuk kemajuan bangsa dan agama.</p>
+        <a class="btn-yellow" href="daftar.html" id="btnDaftar">
+          Daftar Sekarang <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontak">
+    <div class="container-custom foot-grid">
+      <div class="foot">
+        <h3>IPNU IPPNU</h3>
+        <p>Organisasi pelajar Nahdlatul Ulama yang berfokus pada pengembangan generasi muda Islam.</p>
+      </div>
+
+      <div class="foot">
+        <h3>Kontak</h3>
+        <ul class="contact" style="padding-left:0;">
+          <li><i class="fa-solid fa-envelope"></i>
+            <a href="mailto:ipnuippnu.suwawaltimur@gmail.com">ipnuippnublerongguntur@gmail.com</a>
+          </li>
+          <li><i class="fa-solid fa-phone"></i>
+            <a href="tel:+6282244482470">+62 887-4193-4686</a>
+          </li>
+          <li><i class="fa-solid fa-location-dot"></i>
+            <span>Kompleks Masjid Al-Hasan, Blerong Krajan</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="foot">
+        <h3>Ikuti Kami</h3>
+        <div class="social">
+          <a href="https://www.instagram.com/ipnuippnu_blerong?igsh=dmNwNjQ2ZXFkZXFv"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=61583431265875"><i class="fa-brands fa-facebook"></i> Facebook</a>
+          <a href="https://www.tiktok.com/@ipnuippnu_blerong?_r=1&_t=ZS-937YUyppZnG"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-custom copy">
+      © <span id="year"></span> IPNU IPPNU Ranting Blerong.
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modalx" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <div class="modal-title" id="modalTitle">Detail Kegiatan</div>
+        <button class="modal-close" id="modalClose" aria-label="Tutup">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="mimg">
+          <img id="modalImg" src="" alt="Gambar kegiatan" onerror="this.closest('.mimg').style.display='none'">
+        </div>
+        <div class="minfo">
+          <h4 id="modalH">Judul</h4>
+          <div id="modalTags"></div>
+          <p id="modalP">Deskripsi</p>
+          <a class="btn-yellow" href="daftar.html">Ikut Bergabung <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/bootstrap-5.3.8/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const $ = (q, ctx = document) => ctx.querySelector(q);
+      const $$ = (q, ctx = document) => Array.from(ctx.querySelectorAll(q));
+
+      // year
+      const yearEl = $("#year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // ===== REVEAL
+      window.revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const delay = Number(entry.target.dataset.delay || 0);
+          entry.target.style.transitionDelay = `${delay}ms`;
+          entry.target.classList.add("reveal");
+          window.revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -10% 0px" });
+
+      $$("[data-reveal]").forEach((el, i) => {
+        el.dataset.delay = (i % 6) * 90;
+        window.revealObserver.observe(el);
+      });
+
+      // ===== MODAL
+      const modal = $("#modal");
+      const modalClose = $("#modalClose");
+      const modalTitle = $("#modalTitle");
+      const modalH = $("#modalH");
+      const modalP = $("#modalP");
+      const modalTags = $("#modalTags");
+      const modalImgWrap = document.querySelector(".mimg");
+      const modalImg = document.querySelector("#modalImg");
+
+      const openModal = ({ title, desc, tags, heading, img }) => {
+        if (modalTitle) modalTitle.textContent = heading || "Detail";
+        if (modalH) modalH.textContent = title || "Judul";
+        if (modalP) modalP.textContent = desc || "";
+        if (modalTags) modalTags.innerHTML = (tags || []).map(t => `<span class="pill">${t}</span>`).join("");
+
+        // ✅ gambar modal
+        if (img && modalImg && modalImgWrap) {
+          modalImgWrap.style.display = "";
+          modalImg.src = img;
+          modalImg.alt = title || "Gambar";
+        } else if (modalImgWrap && modalImg) {
+          modalImgWrap.style.display = "none";
+          modalImg.removeAttribute("src");
+        }
+
+        modal.classList.add("show");
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeModal = () => {
+        modal.classList.remove("show");
+        document.body.style.overflow = "";
+      };
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+      // ===== DATA TENTANG
+      const abouts = [
+        {
+          icon: "fa-solid fa-graduation-cap",
+          title: "Pendidikan",
+          desc: "Mengembangkan potensi akademik dan non-akademik melalui berbagai program pendidikan yang berkualitas.",
+          img: "assets/pelantikan.jpeg",
+          tags: ["Belajar", "Kader", "Prestasi"]
+        },
+        {
+          icon: "fa-solid fa-users",
+          title: "Keorganisasian",
+          desc: "Melatih jiwa kepemimpinan dan manajemen melalui berbagai kegiatan organisasi yang terstruktur.",
+          img: "assets/Keorganisasian.jpeg",
+          tags: ["Leadership", "Manajemen", "Tim"]
+        },
+        {
+          icon: "fa-solid fa-heart",
+          title: "Pengabdian",
+          desc: "Menumbuhkan kepedulian sosial melalui kegiatan pengabdian masyarakat dan pelayanan umat.",
+          img: "assets/pengabdian.jpeg",
+          tags: ["Sosial", "Masyarakat", "Umat"]
+        },
+        {
+          icon: "fa-solid fa-star",
+          title: "Kaderisasi",
+          desc: "Membentuk kader yang berakhlakul karimah, berilmu, dan siap berkhidmah untuk agama dan bangsa.",
+          img: "assets/kaderisasi.jpeg",
+          tags: ["Ke-NU-an", "Karakter", "Khidmah"]
+        }
+      ];
+
+      const aboutGrid = $("#aboutGrid");
+      if (aboutGrid) {
+        aboutGrid.innerHTML = abouts.map((item, idx) => `
+          <article class="about-card" data-reveal>
+            <div class="about-icon"><i class="${item.icon}"></i></div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <button class="more" type="button" data-about="${idx}">
+              Lebih lanjut <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+        `).join("");
+
+        aboutGrid.querySelectorAll("[data-reveal]").forEach((el, i) => {
+          el.dataset.delay = (i % 6) * 90;
+          window.revealObserver.observe(el);
+        });
+
+        aboutGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-about]");
+          if (!btn) return;
+          const item = abouts[Number(btn.dataset.about)];
+          openModal({
+            heading: "Detail Tentang",
+            title: item.title,
+            desc: item.desc,
+            tags: item.tags,
+            img: item.img
+          });
+        });
+      }
+
+      // ===== DATA KEGIATAN
+      const activities = [
+        {
+          title: "Idarohan",
+          desc: "Idarohan merupakan kegiatan rutin yang dilaksanakan setiap dua minggu sekali oleh IPNU-IPPNU sebagai upaya memperkuat ukhuwah antaranggota serta menjaga keharmonisan dan kekompakan dalam organisasi. Kegiatan ini menjadi wadah silaturahmi, komunikasi, dan konsolidasi antar kader agar terjalin hubungan yang solid, dan saling mendukung dalam menjalankan roda organisasi.",
+          img: "assets/Kegiatan1.jpeg",
+          tags: ["Keagamaan", "Kebersamaan", "Tradisi"]
+        },
+        {
+          title: "Maulid Keliling",
+          desc: "Maulid Keliling merupakan kegiatan keagamaan yang dilaksanakan secara bergiliran di berbagai Musholla sebagai bentuk kecintaan kepada Rasulullah SAW sekaligus sarana mempererat ukhuwah masyarakat. Kegiatan ini diisi dengan pembacaan maulid, serta doa bersama.",
+          img: "assets/Kegiatan2.jpeg",
+          tags: ["Rutin", "Keagamaan", "Organisasi"]
+        },
+        {
+          title: "Makesta",
+          desc: "(Masa Kesetiaan Anggota) merupakan kegiatan kaderisasi awal IPNU-IPPNU yang bertujuan memperkenalkan organisasi, nilai ke-NU-an, serta keorganisasian kepada calon anggota. Melalui kegiatan ini, diharapkan terbentuk kader yang memiliki komitmen, loyalitas, dan semangat berorganisasi sesuai ajaran Ahlussunnah wal Jama’ah.",
+          img: "assets/Kegiatan3.jpeg",
+          tags: ["Kaderisasi", "Ke-NU-an", "Pembaiatan"]
+        },
+        {
+          title: "Senam Pagi",
+          desc: "Merupakan kegiatan yang dilaksanakan sebagai upaya menjaga kebugaran dan kesehatan anggota sekaligus mempererat kebersamaan dalam lingkungan IPNU-IPPNU. Melalui kegiatan ini, diharapkan tercipta suasana yang segar, semangat kebersamaan, serta kekompakan antaranggota dalam menjalankan aktivitas organisasi.",
+          img: "assets/Kegiatan4.jpeg",
+          tags: ["Kesehatan", "Kekompakan", "Kebersamaan"]
+        },
+        {
+          title: "Ziarah",
+          desc: "Kegiatan Ziarah merupakan tradisi yang dijaga oleh IPNU IPPNU Ranting Blerong sebagai bentuk penghormatan kepada para tokoh dan ulama yang telah berjasa dalam perjuangan Islam dan pengembangan pendidikan di wilayah Blerong.",
+          img: "assets/Kegiatan5.jpeg",
+          tags: ["Spiritual", "Keagamaan", "Tradisi"]
+        },
+        {
+          title: "Futsal",
+          desc: "Merupakan kegiatan olahraga yang dilaksanakan sebagai sarana menjaga kebugaran fisik sekaligus mempererat kebersamaan dan kekompakan antaranggota IPNU-IPPNU Ranting Blerong. Kegiatan ini juga menjadi wadah untuk menumbuhkan semangat sportivitas, kerja sama tim, serta menjalin hubungan yang harmonis dalam lingkungan organisasi.",
+          img: "assets/Kegiatan6.jpeg",
+          tags: ["Sportivitas", "Olahraga", "Kebersamaan"]
+        },
+        {
+          title: "Badminton",
+          desc: "Merupakan kegiatan olahraga yang dilaksanakan sebagai sarana menjaga kebugaran jasmani sekaligus mempererat kebersamaan antaranggota IPNU-IPPNU Ranting Blerong. Melalui permainan badminton, kegiatan ini menumbuhkan semangat sportivitas, kedisiplinan, serta kerja sama yang sehat dalam suasana yang menyenangkan dan penuh kekeluargaan.",
+          img: "assets/minton.jpeg",
+          tags: ["Sportivitas", "Olahraga", "Kebugaran"]
+        },
+        {
+          title: "Bakar-Bakar",
+          desc: "Merupakan kegiatan kebersamaan yang dilaksanakan sebagai sarana mempererat tali silaturahmi dan kekompakan antaranggota IPNU-IPPNU Ranting Blerong. Kegiatan bakar-bakar ini menciptakan suasana hangat, santai, dan penuh keakraban, sekaligus menjadi momen berbagi cerita serta memperkuat rasa kekeluargaan dalam organisasi.",
+          img: "assets/bakar.jpeg",
+          tags: ["Kebersamaan", "Silaturahmi", "Kekeluargaan"]
+        }
+      ];
+
+      const activitiesGrid = $("#activitiesGrid");
+      if (activitiesGrid) {
+        activitiesGrid.innerHTML = activities.map((item, idx) => `
+          <article class="act" data-reveal>
+            <div class="img">
+              <img src="${item.img}" alt="${item.title}" loading="lazy">
+            </div>
+            <div class="body">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              <button class="more" type="button" data-open="${idx}">
+                Pelajari lebih lanjut <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        activitiesGrid.querySelectorAll("[data-reveal]").forEach((el, i) => {
+          el.dataset.delay = (i % 6) * 90;
+          window.revealObserver.observe(el);
+        });
+
+        activitiesGrid.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-open]");
+          if (!btn) return;
+          const item = activities[Number(btn.dataset.open)];
+
+          // ✅ FIX UTAMA: kirim img ke modal
+          openModal({
+            heading: "Detail Kegiatan",
+            title: item.title,
+            desc: item.desc,
+            tags: item.tags,
+            img: item.img
+          });
+        });
+      }
+
+      // ===== SIDEBAR: close then scroll
+      const offcanvasEl = $("#offcanvasSidebar");
+      if (offcanvasEl && window.bootstrap) {
+        const getOffcanvas = () => bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl);
+
+        $$("#offcanvasSidebar a.nav-link").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+
+            const target = document.querySelector(href);
+            if (!target) return;
+
+            e.preventDefault();
+            const oc = getOffcanvas();
+
+            const onHidden = () => {
+              offcanvasEl.removeEventListener("hidden.bs.offcanvas", onHidden);
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+              history.replaceState(null, "", href);
+            };
+
+            offcanvasEl.addEventListener("hidden.bs.offcanvas", onHidden);
+            oc.hide();
+          });
+        });
+      }
+
+      // ===== active link
+      const sideLinks = $$("#sideNav a.nav-link");
+      const targets = sideLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+      const setActiveSide = () => {
+        const y = window.scrollY + 140;
+        let idx = 0;
+        for (let i = 0; i < targets.length; i++) {
+          if (y >= targets[i].offsetTop) idx = i;
+        }
+        sideLinks.forEach(a => a.classList.remove("active"));
+        if (sideLinks[idx]) sideLinks[idx].classList.add("active");
+      };
+
+      setActiveSide();
+      window.addEventListener("scroll", setActiveSide, { passive: true });
+    });
+  </script>
+</body>
+</html>

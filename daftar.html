@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Pendaftaran Anggota Baru</title>
+
+  <!-- OFFLINE CSS -->
+  <link rel="stylesheet" href="assets/bootstrap-5.3.8/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/sweetalert/sweetalert2.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <style>
+    :root{
+      --bg1:#0f5e3b;
+      --bg2:#083b28;
+      --card:rgba(255,255,255,.08);
+      --stroke:rgba(255,255,255,.16);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --yellow:#facc15;
+      --shadow: 0 18px 40px rgba(0,0,0,.25);
+      --radius:22px;
+      --navH: 72px;
+    }
+
+    *{box-sizing:border-box;}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(255, 213, 74, 0.18), rgba(0,0,0,0) 55%),
+        radial-gradient(circle at 10% 90%, rgba(255,255,255,0.08), rgba(0,0,0,0) 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      padding: 18px 14px 24px;
+      padding-top: calc(var(--navH) + 18px);
+    }
+
+    .reg-navbar.navbar{
+      min-height: var(--navH);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .reg-brand{ text-decoration:none; color:#111; }
+    .reg-brand .brand-title{
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.05;
+    }
+    .reg-brand .brand-subtitle{
+      font-size: 12px;
+      opacity: .75;
+      line-height: 1.1;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+    .reg-brand img{
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(0,0,0,.08);
+    }
+
+    .reg-wrap{
+      width:100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 6px 0 28px;
+    }
+
+    .reg-topbar{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+
+    /* dibuat rata tengah */
+    .reg-titlebox{
+      text-align:center;
+      width:100%;
+    }
+    .reg-titlebox h1{
+      margin:0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      font-size: 30px;
+      line-height:1.15;
+      letter-spacing:.2px;
+    }
+    .reg-titlebox p{
+      margin:6px auto 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 520px;
+    }
+
+    .reg-card{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .reg-card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,213,74,.14), rgba(0,0,0,0) 60%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.10), rgba(0,0,0,0) 60%);
+      z-index:0;
+      pointer-events:none;
+    }
+    .reg-card-inner{
+      position:relative;
+      z-index:1;
+      padding: 18px 16px 16px;
+    }
+
+    .reg-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(250,204,21,.35);
+      background: rgba(250,204,21,.08);
+      color: rgba(250,204,21,.95);
+      font-weight:800;
+      font-size: 12px;
+      margin-bottom: 12px;
+      font-family: 'Poppins', system-ui, sans-serif;
+    }
+
+    .reg-grid{
+      display:grid;
+      gap:12px;
+      margin-top: 10px;
+    }
+    @media (min-width: 720px){
+      .reg-grid{ grid-template-columns: 1fr 1fr; gap: 14px; }
+      .reg-field.full{ grid-column: 1 / -1; }
+    }
+
+    .reg-field label{
+      display:block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 6px;
+      font-weight: 800;
+      font-family: 'Poppins', system-ui, sans-serif;
+      letter-spacing: .2px;
+    }
+
+    .reg-control{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.10);
+      transition: .2s ease;
+    }
+    .reg-control:focus-within{
+      border-color: rgba(250,204,21,.55);
+      box-shadow: 0 0 0 4px rgba(250,204,21,.12);
+      background: rgba(0,0,0,.14);
+    }
+
+    .reg-icon{
+      width:38px;height:38px;
+      border-radius: 14px;
+      display:grid;place-items:center;
+      background: rgba(250,204,21,.10);
+      border: 1px solid rgba(250,204,21,.25);
+      color: var(--yellow);
+      flex-shrink:0;
+      font-weight:900;
+    }
+
+    .reg-input{
+      width:100%;
+      border:0;
+      outline:0;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      padding: 2px 0;
+    }
+    .reg-input::placeholder{color: rgba(255,255,255,.55);}
+
+    .reg-actions{
+      display:flex;
+      gap:10px;
+      margin-top: 10px;
+      flex-wrap:wrap;
+    }
+    .reg-actions .btn{
+      flex:1;
+      min-width: 160px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 12px 14px;
+      font-weight: 900;
+      letter-spacing: .2px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      transition: .2s ease;
+      user-select:none;
+    }
+    .reg-btn-primary{
+      background: linear-gradient(90deg, rgba(250,204,21,1), rgba(250,204,21,.82));
+      color: #1b1b1b;
+      box-shadow: 0 14px 28px rgba(250,204,21,.12);
+    }
+    .reg-btn-primary:hover{transform: translateY(-1px);}
+    .reg-btn-ghost{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--text);
+    }
+    .reg-btn-ghost:hover{background: rgba(255,255,255,.10);}
+
+    .reg-hint{
+      margin: 12px 2px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height:1.5;
+    }
+    .reg-small{
+      font-size: 12px;
+      color: rgba(255,255,255,.65);
+      margin-top: 12px;
+      text-align:center;
+    }
+
+    .swal2-popup{ border-radius: 18px !important; }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-light bg-white fixed-top reg-navbar">
+    <div class="container-fluid d-flex align-items-center">
+      <a class="navbar-brand d-flex align-items-center gap-2 reg-brand" href="#home">
+        <img src="assets/logo.jpeg" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="brand-title">IPNU IPPNU</div>
+          <div class="brand-subtitle">Pimpinan Ranting Blerong</div>
+        </div>
+      </a>
+
+      <button class="navbar-toggler btn btn-light rounded-circle shadow-sm ms-auto"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasSidebar"
+        aria-controls="offcanvasSidebar"
+        aria-label="Toggle sidebar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- OFFCANVAS SIDEBAR -->
+  <div class="offcanvas offcanvas-start sidebar-dashboard" tabindex="-1" id="offcanvasSidebar">
+    <div class="offcanvas-header bg-white text-dark border-bottom">
+      <a class="navbar-brand reg-brand" href="#home">
+        <div class="brand-title">IPNU IPPNU</div>
+        <div class="brand-subtitle">Pimpinan Ranting Blerong</div>
+      </a>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <div class="offcanvas-body bg-white">
+      <ul class="nav flex-column" id="sideNav">
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center active" href="index.html">
+            <i class="bi bi-house-door-fill me-2"></i> Beranda
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="index.html#tentang">
+            <i class="bi bi-info-circle-fill me-2"></i> Tentang
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="index.html#struktur">
+            <i class="bi bi-diagram-3-fill me-2"></i> Struktur
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center" href="index.html#kegiatan">
+            <i class="bi bi-images me-2"></i> Kegiatan
+          </a>
+        </li>
+        <li class="nav-item mt-2">
+          <a class="nav-link d-flex align-items-center" href="index.html#gabung">
+            <i class="bi bi-person-plus-fill me-2"></i> Gabung
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div><br></br>
+
+  <!-- CONTENT -->
+  <div class="reg-wrap">
+    <div class="reg-topbar">
+      <div class="reg-titlebox">
+        <h1><strong>Formulir Pendaftaran Anggota Baru</strong></h1>
+      </div>
+    </div><br></br>
+
+    <div class="reg-card">
+      <div class="reg-card-inner">
+        <div class="reg-badge"><i class="fa-solid fa-clipboard-list"></i> Pendaftaran Anggota</div>
+
+        <form id="regFormDaftar" class="reg-grid" autocomplete="on">
+          <div class="reg-field">
+            <label>Nama Lengkap</label>
+            <div class="reg-control">
+              <div class="reg-icon"><i class="fa-solid fa-user"></i></div>
+              <input class="reg-input" type="text" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Nomor HP</label>
+            <div class="reg-control">
+              <div class="reg-icon"><i class="fa-solid fa-phone"></i></div>
+              <input class="reg-input" type="tel" name="hp" placeholder="Contoh: 08xxxxxxxxxx" required>
+            </div>
+          </div>
+
+          <div class="reg-field full">
+            <label>Alamat</label>
+            <div class="reg-control">
+              <div class="reg-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <input class="reg-input" type="text" name="alamat" placeholder="Masukkan alamat Anda" required>
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Usia</label>
+            <div class="reg-control">
+              <div class="reg-icon"><i class="fa-solid fa-cake-candles"></i></div>
+              <input class="reg-input" type="number" name="usia" placeholder="Masukkan usia Anda" min="1" required>
+            </div>
+          </div>
+
+          <div class="reg-field">
+            <label>Pendidikan Terakhir</label>
+            <div class="reg-control">
+              <div class="reg-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+              <input class="reg-input" type="text" name="pendidikan" placeholder="Contoh: SMA/SMK, Sarjana" required>
+            </div>
+          </div>
+
+          <div class="reg-field full">
+            <div class="reg-actions">
+              <button class="btn reg-btn-primary" type="submit">
+                Kirim <span aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div><br></br>
+    <div class="reg-small">© 2026 IPNU IPPNU Ranting Blerong</div>
+  </div>
+  <!-- OFFLINE JS -->
+  <script src="assets/bootstrap-5.3.8/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/sweetalert/sweetalert2.all.min.js"></script>
+
+  <script>
+  // ✅ tempel URL WEB APP (yang dari Deploy -> Kelola deployment -> URL) dan wajib /exec
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxD2dPGIqJ0Pk-OpUosEVwOs0y-rc07XlK9mB2Xeo8yrjj1tTKYTfGqZwhkYVph2sIBmw/exec";
+
+  function escapeCSV(value) {
+    const s = String(value ?? "").replace(/\r?\n|\r/g, " ").trim();
+    if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+    return s;
+  }
+
+  const form = document.getElementById("regFormDaftar");
+  const btnReset = document.getElementById("regBtnReset");
+
+  btnReset.addEventListener("click", () => {
+    form.reset();
+    Swal.fire({
+      icon: "info",
+      title: "Form di-reset",
+      text: "Silakan isi kembali data pendaftaran.",
+      confirmButtonText: "Oke",
+      confirmButtonColor: "#facc15"
+    });
+  });
+
+  function kirimKeGoogleSheets(payload){
+  const gasForm = document.getElementById("gasForm");
+  gasForm.action = SCRIPT_URL;
+
+  gasForm.querySelector('input[name="waktu"]').value = payload.waktu || "";
+  gasForm.querySelector('input[name="nama"]').value = payload.nama || "";
+  gasForm.querySelector('input[name="hp"]').value = payload.hp || "";
+  gasForm.querySelector('input[name="alamat"]').value = payload.alamat || "";
+  gasForm.querySelector('input[name="usia"]').value = payload.usia || "";
+  gasForm.querySelector('input[name="pendidikan"]').value = payload.pendidikan || "";
+
+  gasForm.submit(); // ini yang tembus dan kebaca e.parameter
+}
+
+  form.addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const fd = new FormData(this);
+    const waktu = new Date().toISOString().replace("T"," ").slice(0,19);
+
+    // 1) Download CSV
+    const header = ["Waktu","Nama","No HP","Alamat","Usia","Pendidikan"].join(",");
+    const row = [
+      waktu,
+      fd.get("nama"),
+      fd.get("hp"),
+      fd.get("alamat"),
+      fd.get("usia"),
+      fd.get("pendidikan")
+    ].map(escapeCSV).join(",");
+
+    const csvContent = header + "\n" + row + "\n";
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    const fileName = `pendaftaran_ipnu_ippnu_${waktu.replace(/[: ]/g,"-")}.csv`;
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    // 2) Kirim ke Sheets
+    const payload = {
+      waktu,
+      nama: fd.get("nama") || "",
+      hp: fd.get("hp") || "",
+      alamat: fd.get("alamat") || "",
+      usia: fd.get("usia") || "",
+      pendidikan: fd.get("pendidikan") || ""
+    };
+
+    try{
+      kirimKeGoogleSheets(payload);
+
+      Swal.fire({
+        icon: "success",
+        title: "Terkirim!",
+        html: "CSV sudah terdownload ✅<br>Data sedang dikirim ke Google Sheets ✅",
+        confirmButtonText: "Oke",
+        confirmButtonColor: "#facc15"
+      });
+
+      this.reset();
+    }catch(err){
+      Swal.fire({
+        icon: "error",
+        title: "Gagal kirim ke Sheets",
+        text: String(err.message || err),
+        confirmButtonText: "Oke",
+        confirmButtonColor: "#facc15"
+      });
+    }
+  });
+</script>
+<!-- Hidden iframe biar submit tanpa pindah halaman -->
+<iframe name="hidden_iframe" style="display:none;"></iframe>
+
+<!-- Hidden form untuk kirim ke Apps Script -->
+<form id="gasForm" target="hidden_iframe" method="POST" style="display:none;">
+  <input name="waktu">
+  <input name="nama">
+  <input name="hp">
+  <input name="alamat">
+  <input name="usia">
+  <input name="pendidikan">
+</form>
+
+</body>
+</html>
