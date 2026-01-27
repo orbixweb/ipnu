@@ -80,17 +80,17 @@
     }
 
     /* ===== HERO ===== */
-    .hero{
-  position: relative;
-  min-height: calc(100svh - 70px); /* 70px kira2 tinggi navbar */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  width: 100%;
-  padding: 96px 16px 48px;  /* lebih stabil, gak kebesaran */
-  overflow: hidden;
-}
+    .hero{ 
+        position: relative; min-height: 100vh; /* ⬅️ dulu 70% (nggak valid feel-nya), sekarang full */ 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        text-align: center; width: 100%; 
+        margin: 0; 
+        border-radius: 0; 
+        box-shadow: none; /* clamp kamu kebalik (min > max). Ini sudah bener */ 
+        padding: clamp(110px, 12vh, 160px) 16px clamp(60px, 10vh, 120px); 
+        overflow: hidden; }
 
     .hero::before{
       content:"";
