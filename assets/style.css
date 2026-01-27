@@ -9,7 +9,14 @@
       --radius: 22px;
       --container: 1180px;
     }
+    *, *::before, *::after { box-sizing: border-box; }
 
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{
