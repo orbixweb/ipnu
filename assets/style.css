@@ -83,6 +83,7 @@
     .hero{
       position: relative;
       min-height: 100vh; /* ⬅️ dulu 70% (nggak valid feel-nya), sekarang full */
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -92,7 +93,7 @@
       border-radius: 0;
       box-shadow: none;
       /* clamp kamu kebalik (min > max). Ini sudah bener */
-      padding: clamp(110px, 12vh, 160px) 16px clamp(60px, 10vh, 120px);
+      padding: 96px 16px 64px;
       overflow: hidden;
     }
     .hero::before{
