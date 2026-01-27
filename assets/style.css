@@ -81,6 +81,10 @@
 
     /* ===== HERO ===== */
     .hero{ 
+        background-image: url("logo.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
         position: relative; min-height: 100vh; /* ⬅️ dulu 70% (nggak valid feel-nya), sekarang full */ 
         display: flex; 
         align-items: center; 
