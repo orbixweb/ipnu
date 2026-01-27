@@ -438,7 +438,7 @@ html, body {
         border:1px solid rgba(255,255,255,.14)
         background:rgba(255,255,255,.06);
         transition:.2s ease;
-        font-weight: 900;
+
     }
     .social a:hover{background:rgba(255,255,255,.12)}
     .copy{ text-align:center; color: rgba(255,255,255,.85); font-weight:700; padding-top:14px; border-top: 1px solid rgba(255,255,255,.12); }
