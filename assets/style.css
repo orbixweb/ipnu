@@ -421,7 +421,9 @@ html, body {
 
     /* Sosmed 3 kolom 1 baris */
     .social{
-      display: grid;
+        grid-template-columns: 1fr;
+          grid-template-rows: repeat(3, auto);
+        justify-content: flex-start;
       flex-wrap: wrap;
       gap: 12px;
       justify-content: flex-start;
