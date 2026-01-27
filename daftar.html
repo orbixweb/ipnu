@@ -392,109 +392,55 @@
   <script src="assets/sweetalert/sweetalert2.all.min.js"></script>
 
   <script>
-  // ✅ tempel URL WEB APP (yang dari Deploy -> Kelola deployment -> URL) dan wajib /exec
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxD2dPGIqJ0Pk-OpUosEVwOs0y-rc07XlK9mB2Xeo8yrjj1tTKYTfGqZwhkYVph2sIBmw/exec";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwq5grD-kmasG3i6QZVoGdRfCG9PMkBGNMjE_Xx1ddzZHA5R3EswbI4zdbVzMI72ZjJvg/exec";
 
-  function escapeCSV(value) {
-    const s = String(value ?? "").replace(/\r?\n|\r/g, " ").trim();
-    if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-    return s;
+  const form = document.getElementById("daftarForm");
+  const notif = document.getElementById("notif");
+  const btn = document.getElementById("btnKirim");
+
+  function showNotif(text, ok=true){
+    notif.style.display = "block";
+    notif.textContent = text;
+    notif.style.marginTop = "12px";
+    notif.style.padding = "10px 12px";
+    notif.style.borderRadius = "10px";
+    notif.style.border = "1px solid rgba(255,255,255,.18)";
+    notif.style.background = ok ? "rgba(0,255,120,.12)" : "rgba(255,0,80,.12)";
   }
 
-  const form = document.getElementById("regFormDaftar");
-  const btnReset = document.getElementById("regBtnReset");
-
-  btnReset.addEventListener("click", () => {
-    form.reset();
-    Swal.fire({
-      icon: "info",
-      title: "Form di-reset",
-      text: "Silakan isi kembali data pendaftaran.",
-      confirmButtonText: "Oke",
-      confirmButtonColor: "#facc15"
-    });
-  });
-
-  function kirimKeGoogleSheets(payload){
-  const gasForm = document.getElementById("gasForm");
-  gasForm.action = SCRIPT_URL;
-
-  gasForm.querySelector('input[name="waktu"]').value = payload.waktu || "";
-  gasForm.querySelector('input[name="nama"]').value = payload.nama || "";
-  gasForm.querySelector('input[name="hp"]').value = payload.hp || "";
-  gasForm.querySelector('input[name="alamat"]').value = payload.alamat || "";
-  gasForm.querySelector('input[name="usia"]').value = payload.usia || "";
-  gasForm.querySelector('input[name="pendidikan"]').value = payload.pendidikan || "";
-
-  gasForm.submit(); // ini yang tembus dan kebaca e.parameter
-}
-
-  form.addEventListener("submit", async function(e){
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const fd = new FormData(this);
-    const waktu = new Date().toISOString().replace("T"," ").slice(0,19);
+    btn.disabled = true;
+    btn.textContent = "Mengirim...";
 
-    // 1) Download CSV
-    const header = ["Waktu","Nama","No HP","Alamat","Usia","Pendidikan"].join(",");
-    const row = [
-      waktu,
-      fd.get("nama"),
-      fd.get("hp"),
-      fd.get("alamat"),
-      fd.get("usia"),
-      fd.get("pendidikan")
-    ].map(escapeCSV).join(",");
-
-    const csvContent = header + "\n" + row + "\n";
-    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-    const fileName = `pendaftaran_ipnu_ippnu_${waktu.replace(/[: ]/g,"-")}.csv`;
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-
-    // 2) Kirim ke Sheets
-    const payload = {
-      waktu,
-      nama: fd.get("nama") || "",
-      hp: fd.get("hp") || "",
-      alamat: fd.get("alamat") || "",
-      usia: fd.get("usia") || "",
-      pendidikan: fd.get("pendidikan") || ""
-    };
-
-    try{
-      kirimKeGoogleSheets(payload);
-
-      Swal.fire({
-        icon: "success",
-        title: "Terkirim!",
-        html: "CSV sudah terdownload ✅<br>Data sedang dikirim ke Google Sheets ✅",
-        confirmButtonText: "Oke",
-        confirmButtonColor: "#facc15"
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: new FormData(form),
       });
 
-      this.reset();
-    }catch(err){
-      Swal.fire({
-        icon: "error",
-        title: "Gagal kirim ke Sheets",
-        text: String(err.message || err),
-        confirmButtonText: "Oke",
-        confirmButtonColor: "#facc15"
-      });
+      const data = await res.json();
+
+      if (data.ok) {
+        showNotif("✅ Data berhasil dikirim!", true);
+        form.reset();
+      } else {
+        showNotif("❌ Gagal: " + (data.message || "Unknown error"), false);
+      }
+
+    } catch (err) {
+      console.error(err);
+      showNotif("❌ Gagal kirim: " + err.message, false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Kirim";
     }
   });
 </script>
+
 <!-- Hidden iframe biar submit tanpa pindah halaman -->
 <iframe name="hidden_iframe" style="display:none;"></iframe>
-
 <!-- Hidden form untuk kirim ke Apps Script -->
 <form id="gasForm" target="hidden_iframe" method="POST" style="display:none;">
   <input name="waktu">
@@ -503,7 +449,9 @@
   <input name="alamat">
   <input name="usia">
   <input name="pendidikan">
-</form>
 
+  <button type="submit" id="btnKirim">Kirim</button>
+</form>
+<div id="notif" style="display:none;"></div>
 </body>
 </html>
